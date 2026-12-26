@@ -60,7 +60,7 @@ async function stats(u, db) {
   const R = await db.batch([q(`SELECT ${K} FROM ev WHERE #`), db.prepare(`SELECT ${K} FROM ev WHERE ${W}`).bind(pa, pz), q("SELECT d a, COUNT(DISTINCT v) u, SUM(k='pv') pv FROM ev WHERE # GROUP BY d ORDER BY d"),
     q("SELECT ct,rg,ci, COUNT(DISTINCT d||v) u, SUM(k='pv') pv FROM ev WHERE # GROUP BY ct,rg,ci ORDER BY u DESC LIMIT 200"), G('dev'), G('os'), G('br'), G('mk'), G('scr'), G('isp'),
     q("SELECT p,id, COUNT(DISTINCT d||v) u, SUM(k='pv') pv, SUM(CASE WHEN k='end' THEN val END) sec, SUM(k='step') st FROM ev WHERE # GROUP BY p,id"),
-    q("SELECT id,x, SUM(k='ls') s, SUM(k='lv' AND val>0) w, SUM(k='lv' AND val=0) f, ROUND(AVG(CASE WHEN k='lv' AND val>0 THEN val END),1) st FROM ev WHERE # AND p='play' AND k IN('ls','lv') GROUP BY id,x"),
+    q("SELECT id,x, SUM(k='ls') s, SUM(k='lv' AND val>0) w, SUM(k='lv' AND val=0) f, ROUND(AVG(CASE WHEN k='lv' AND val>0 THEN val END),1) st FROM ev WHERE # AND p IN('play','fest') AND k IN('ls','lv') GROUP BY id,x"),
     q("SELECT id,dev, ROUND(AVG(val)) a, ROUND(MIN(val)) lo, COUNT(*) c, SUM(val<25) bad FROM ev WHERE # AND k='fps' GROUP BY id,dev"),
     q("SELECT k,p,id,x,os,br, COUNT(*) c, MAX(t) t FROM ev WHERE # AND k IN('err','nogl') GROUP BY k,p,id,x,os,br ORDER BY c DESC LIMIT 60"),
     q("SELECT CASE WHEN n<=1 THEN '第一次来' WHEN n<=3 THEN '来过 2–3 天' WHEN n<=7 THEN '来过 4–7 天' ELSE '来过 8 天以上' END a, COUNT(DISTINCT d||v) u FROM ev WHERE # AND k='pv' GROUP BY a"),
