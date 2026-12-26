@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不白吃科技小博士 2.0</title>
+<meta name="claude:search" content="给小朋友的科技科普书架：每个主题都有会朗读的翻页绘本、闯关科学站、打印版和能拆开的 3D 模型，还可以从一个问题出发找到答案。深蓝夜空底色配彩色书本卡片。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1d2a5c,#0c1230);--ink:#fff;--sun:#ffc83d;--coral:#ff5a4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fun{font-family:"ZCOOL KuaiLe","Noto Sans CJK SC",sans-serif;font-weight:400}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(46vh,380px);display:grid;place-items:center;text-align:center;padding:24px 16px}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero div{position:relative}
+.hero h1{margin:0;font-size:clamp(40px,8vw,72px);line-height:1.05;color:var(--sun);text-shadow:0 5px 0 #b33a32}
+.hero p{margin:10px auto 0;max-width:640px;font-size:17px}
+</style>
+<section class="hero"><svg class="bg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" id="herobg"></svg><div><h1>不白吃科技小博士 <span style="font-size:.5em">2.0</span></h1><p><span id="cnt">五个系列，二十个主题</span>。每本书分<b>低年级</b>和<b>高年级</b>两种读法，每个主题都有一座「科学站」：模拟实验、动手组装、知识对战、收集知识卡。</p><div class="lvsw" id="lvsw"><button data-lv="lo">低年级 1–3</button><button data-lv="hi">高年级 4–6</button></div><p style="font-size:14px;opacity:.8;margin-top:8px"><a href="v1/index.html">← 想看旧版（幼儿版）点这里</a></p></div></section>
+<style>
+main{max-width:1180px;margin:0 auto;padding:8px 16px 40px}
+.ser{margin:26px 0}
+.ser h2{margin:0 0 12px;font-size:clamp(26px,4vw,34px);display:flex;align-items:center;gap:12px}
+.ser h2 span{font-size:15px;font-family:"Noto Sans SC",sans-serif;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{background:#fffdf6;color:#1b2340;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.bk svg{display:block;width:100%;aspect-ratio:1.6;height:auto}
+.bk .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bk b{font-family:"ZCOOL KuaiLe","Noto Sans CJK SC",sans-serif;font-weight:400;font-size:21px;line-height:1.2}
+.bk small{color:#6a7390;font-size:13px}
+.bk .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bk .bt a{flex:1;min-width:84px;text-align:center;text-decoration:none;border-radius:999px;padding:9px 10px;font-weight:700;font-size:15px;min-height:44px;display:grid;place-items:center}
+.bk .bt a.r{background:var(--sun);color:#1b2340}.bk .bt a.g{background:var(--coral);color:#fff}.bk .bt a.p{background:#e3e7f2;color:#1b2340}
+.bk.soon{opacity:.55}.bk.soon .bt{display:none}
+.more{margin-top:10px;font-size:15px;opacity:.85}
+.more a{margin-right:14px}
+.ask{max-width:1180px;margin:18px auto 0;padding:0 16px}.ask h2{margin:0 0 10px;font-size:clamp(28px,4.4vw,38px);color:var(--sun)}
+.aq{display:flex;gap:8px;flex-wrap:wrap}.aq input{flex:1 1 240px;min-height:48px;border:0;border-radius:14px;padding:0 16px;font:16px "Noto Sans SC",sans-serif;color:#1b2340;background:#fff}.aq button{min-height:48px;border:0;border-radius:14px;padding:0 18px;font:700 16px "Noto Sans SC",sans-serif;background:var(--sun);color:#1b2340;cursor:pointer}.aq #aqa{background:#fff}
+#aqm{margin:10px 0 0;font-size:15px;opacity:.85}#aqm:empty{display:none}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}@media(max-width:900px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.qg{grid-template-columns:minmax(0,1fr)}}
+.q{display:flex;align-items:stretch;background:#fffdf6;color:#1b2340;border-radius:16px;overflow:hidden}.q a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 4px 12px 16px;text-decoration:none;font-weight:700;font-size:17px;line-height:1.4;min-height:64px}.q small{font-weight:400;color:#5d6686;font-size:13px}.q button{flex:none;width:52px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.q button svg{width:26px;height:26px}
+@media(max-width:560px){.aq input{flex-basis:100%}.aq button{flex:1}}
+.qh{margin:18px 0 0;font-size:22px}
+.snav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,calc((100vw - 1148px)/2));margin-top:18px;scrollbar-width:none}.snav::-webkit-scrollbar{display:none}.snav button{flex:none;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;font:700 15px "Noto Sans SC",sans-serif;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}.snav button.on{background:#fff;color:#1d2a5c;border-color:#fff}
+@media(min-width:900px){.snav{gap:6px}.snav button{padding:0 11px;font-size:14px}}
+.ser{scroll-margin-top:76px}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.now{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}.now b{font-family:"ZCOOL KuaiLe","Noto Sans CJK SC",sans-serif;font-weight:400;font-size:26px;color:var(--sun);font-variant-numeric:tabular-nums;margin:0 4px}.now small{flex-basis:100%;opacity:.75;font-size:13px}
+.lvsw{display:inline-flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;margin-top:12px}.lvsw button{border:0;background:none;color:#fff;font:700 15px "Noto Sans SC",sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer}.lvsw button.on{background:#fff;color:#1d2a5c}
+.bk .st{font-size:13px;color:#e8892c;font-weight:700}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;font-size:14px;opacity:.7}
+</style>
+<section class="ask" id="ask"><h2>你想知道什么？</h2><div class="aq"><input id="aqi" type="search" placeholder="输入一个词，比如：心跳、闪电、火箭" aria-label="搜索问题" autocomplete="off"><button id="aqn">换一批</button><button id="aqa">全部问题</button></div><p id="aqm" role="status"></p><div id="aql"></div></section>
+<style>.adv{max-width:1148px;margin:22px auto 0;width:calc(100% - 32px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--coral);color:#2a0705;border-radius:20px;padding:16px 22px;text-decoration:none}.adv b{font:400 clamp(28px,5vw,40px)/1.1 "ZCOOL KuaiLe","Noto Sans CJK SC",sans-serif}.adv span{flex:1 1 260px;font-size:17px}.adv i{font-style:normal;font-weight:700;background:#fff;border-radius:14px;padding:11px 18px}</style><a class="adv" href="play/index.html"><b>3D 大冒险</b><span>十一个互动游戏：蜜蜂的一天、地心快车、火星基地、深海探险队、机器人救援队……</span><i>去玩</i></a>
+<style>.ppx{max-width:1148px;margin:14px auto 0;width:calc(100% - 32px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:#7d2130;box-shadow:inset 0 0 0 3px #e0b35a;color:#fff;border-radius:20px;padding:14px 22px}.ppx b{font:400 clamp(26px,4.4vw,36px)/1.1 "ZCOOL KuaiLe","Noto Sans CJK SC",sans-serif;color:#ffd98a}.ppx span{flex:1 1 220px;font-size:17px}.ppx a{font-weight:700;background:#fff;color:#1b2340;border-radius:14px;padding:11px 18px;text-decoration:none}.ppx a.y{background:#ffc83d}.ppx a[hidden]{display:none}</style><section class="ppx"><b>小博士护照</b><span id="ppt">走完一个主题的路线，就能点亮一枚徽章</span><a id="ppn" class="y" hidden></a><a href="passport.html">打开护照</a></section>
+<nav class="snav" id="snav" aria-label="系列导航"></nav>
+<main id="shelf"></main>
+<footer>给大人看：低年级版（1–3 年级）字少、自动朗读、多比喻；高年级版（4–6 年级）加入原理、数据卡和思考题。科学站里的模拟器用的是简化后的真实物理公式。星星、徽章和知识卡保存在本机浏览器里。为了改进内容，网站会匿名统计大致地区、设备和打开的页面，不记姓名，不存 IP 地址，<a href="privacy.html">隐私说明</a>里可以关掉。书里的事实核对到 2026 年 12 月。内容由 AI 起草，对照了部分公开资料，还没有请专业老师或医生审读。生命与身体系列不讲生殖和青春期；身体不舒服请找医生。<br>© 2026 版权 by 兜爸</footer>
+<script>window.KX_ROOT="./"</script><script src="kit.js"></script><script src="art2.js"></script><script src="common.js"></script><script src="more.js"></script><script src="ask.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
