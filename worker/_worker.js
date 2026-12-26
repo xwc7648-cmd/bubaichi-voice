@@ -23,7 +23,7 @@ const term = (ua, touch) => {
   const mk = /苹果|iPad/.test(os) ? '苹果' : has(/HONOR/i) ? '荣耀' : has(/HUAWEI|HarmonyOS|OpenHarmony/i) ? '华为' : has(/Redmi|Xiaomi|MiuiBrowser|; ?(M\d{4}|2\d{3,}[A-Z\d]+)/i) ? '小米' : has(/OPPO|HeyTap|; ?P[A-Z]{3}\d/i) ? 'OPPO' : has(/vivo|; ?V\d{4}/i) ? 'vivo' : has(/SM-|Samsung/i) ? '三星' : os === '安卓' ? '其他安卓' : '电脑';
   const dev = os === 'iPad' || os === '安卓' && !has(/Mobile/) || has(/Tablet|Pad\b/i) ? '平板' : /手机|安卓|鸿蒙/.test(os) ? '手机' : '电脑';
   return { os, br, mk, dev } };
-const KS = new Set(['pv', 'end', 'ls', 'lv', 'step', 'fps', 'nogl', 'err']), hits = new Map();
+const KS = new Set(['pv', 'end', 'ls', 'lv', 'step', 'jk', 'fps', 'nogl', 'err']), hits = new Map();
 const S = (x, n, r = /[^\w\u4e00-\u9fff .,:;()\/'"\-?=]/g) => typeof x === 'string' ? x.replace(r, '').slice(0, n) : '';
 const N = (x, m) => Number.isFinite(x) ? Math.max(0, Math.min(m, x)) : null;
 async function hit(req, db) {
@@ -61,12 +61,13 @@ async function stats(u, db) {
     q("SELECT ct,rg,ci, COUNT(DISTINCT d||v) u, SUM(k='pv') pv FROM ev WHERE # GROUP BY ct,rg,ci ORDER BY u DESC LIMIT 200"), G('dev'), G('os'), G('br'), G('mk'), G('scr'), G('isp'),
     q("SELECT p,id, COUNT(DISTINCT d||v) u, SUM(k='pv') pv, SUM(CASE WHEN k='end' THEN val END) sec, SUM(k='step') st FROM ev WHERE # GROUP BY p,id"),
     q("SELECT id,x, SUM(k='ls') s, SUM(k='lv' AND val>0) w, SUM(k='lv' AND val=0) f, ROUND(AVG(CASE WHEN k='lv' AND val>0 THEN val END),1) st FROM ev WHERE # AND p IN('play','fest') AND k IN('ls','lv') GROUP BY id,x"),
+    q("SELECT x a, SUM(val=3) s, SUM(val=0) o, SUM(val=1) h, SUM(val=2) c FROM ev WHERE # AND k='jk' GROUP BY x ORDER BY o DESC"),
     q("SELECT id,dev, ROUND(AVG(val)) a, ROUND(MIN(val)) lo, COUNT(*) c, SUM(val<25) bad FROM ev WHERE # AND k='fps' GROUP BY id,dev"),
     q("SELECT k,p,id,x,os,br, COUNT(*) c, MAX(t) t FROM ev WHERE # AND k IN('err','nogl') GROUP BY k,p,id,x,os,br ORDER BY c DESC LIMIT 60"),
     q("SELECT CASE WHEN n<=1 THEN '第一次来' WHEN n<=3 THEN '来过 2–3 天' WHEN n<=7 THEN '来过 4–7 天' ELSE '来过 8 天以上' END a, COUNT(DISTINCT d||v) u FROM ev WHERE # AND k='pv' GROUP BY a"),
     q("SELECT CAST((t/3600000+8)%24 AS INTEGER) a, COUNT(DISTINCT d||v) u FROM ev WHERE # AND k='pv' GROUP BY a"),
     q("SELECT lv a, COUNT(DISTINCT d||v) u FROM ev WHERE # AND k='pv' GROUP BY lv")]);
-  const k = ['now', 'pre', 'days', 'geo', 'dev', 'os', 'br', 'mk', 'scr', 'isp', 'page', 'lev', 'fps', 'bad', 'again', 'hour', 'grade'], o = {}; k.forEach((x, i) => o[x] = R[i].results); return J(o) }
+  const k = ['now', 'pre', 'days', 'geo', 'dev', 'os', 'br', 'mk', 'scr', 'isp', 'page', 'lev', 'jk', 'fps', 'bad', 'again', 'hour', 'grade'], o = {}; k.forEach((x, i) => o[x] = R[i].results); return J(o) }
 async function visits(u, db) { const d = u.searchParams.get('d'); if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return J({ e: '日期不对' }, 400);
   return J((await db.prepare("SELECT t,v,k,p,id,lv,val,x,ct,rg,ci,isp,os,br,mk,dev,scr,n FROM ev WHERE d=? ORDER BY t DESC LIMIT 3000").bind(d).all()).results) }
 
